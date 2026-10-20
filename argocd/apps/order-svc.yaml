@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-svc
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/MaksimSevko/k8s-gitops-demo.git
+    targetRevision: HEAD
+    path: charts/service
+    helm:
+      parameters:
+        - name: ingress.host
+          value: order.local
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: apps
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

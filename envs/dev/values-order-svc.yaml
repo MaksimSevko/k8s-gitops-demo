@@ -1,0 +1,6 @@
+image:
+  repository: nginxdemos/hello
+  tag: plain-text
+
+ingress:
+  host: order.local
